@@ -54,7 +54,7 @@
 <div class="wrap">
 <header>
   <a class="back" href="/">← Volver al mapa</a>
-  <p class="eyebrow">Registro de decisiones · última actualización 20 nov 2026</p>
+  <p class="eyebrow">Registro de decisiones · última actualización 3 dic 2026</p>
   <h1>Notas y exclusiones</h1>
   <p class="sub">Qué fuentes se incluyeron, cuáles se excluyeron y por qué, y los hallazgos de integridad detectados durante el proyecto. Para las reglas generales, ver la <a href="/metodologia.html" style="color:var(--ink)">metodología completa</a>.</p>
 </header>
@@ -63,24 +63,104 @@
   <b>Cambio de política vigente desde el 15 de septiembre de 2026:</b> las encuestas de casas con conflicto de interés documentado ya no se excluyen del proyecto. Se incluyen como cualquier otra fuente, marcadas con una nota de conflicto de interés visible en un botón dedicado ("⚠️ Notas de conflicto de interés") dentro de la ficha de cada estado donde aplique. Antes de esta fecha, esas encuestas sí se excluían por completo — los casos ya excluidos bajo la política anterior se documentan abajo tal como quedaron entonces.
 </div>
 
+<div class="callout">
+  <b>Desde el 10 de noviembre de 2026:</b> una encuesta digital o en redes sociales que mide intención de voto directa y declara fechas y muestra ya no se descarta: entra con <b>peso limitado</b> (el menor entre su n declarado y la mitad del n promedio del estado en el mes anterior) y advertencia. <b>Desde el 1 de diciembre</b>, el mismo tope aplica a las encuestas cuyas entrevistas no se pueden verificar (procedencia dudosa). Las exclusiones de octubre se quedan como estaban: los meses cerrados no se recalculan. Todas las encuestas, incluidas las excluidas y las solo documentadas, se pueden consultar en la <a href="/datos.html" style="color:#f2d99a">base de datos por estado y mes</a>.
+</div>
+
 <h2>Fuentes excluidas</h2>
 
 <div class="card">
   <span class="tag excluded">Excluida</span>
   <h3>Pulso MX (pulsomx.pro)</h3>
-  <p>Blog de WordPress sin registro como casa encuestadora ni folio INE, firmado por correo personal. Metodología autoaplicada vía WhatsApp/redes (muestra por conveniencia, no probabilística) con un margen de error formal (±2.8%) atribuido incorrectamente. Confirmado como entidad real, pero metodológicamente no confiable — sus resultados invierten casi por completo el mapa frente a las demás fuentes.</p>
+  <p>Blog de WordPress sin registro como casa encuestadora ni folio INE, firmado por correo personal. Metodología autoaplicada vía WhatsApp/redes (muestra por conveniencia, no probabilística) con un margen de error formal (±2.8%) atribuido incorrectamente. Confirmado como entidad real, pero metodológicamente no confiable — sus resultados invierten casi por completo el mapa frente a las demás fuentes. Se mantiene excluida de forma permanente por estas inconsistencias, aunque desde noviembre otras casas digitales entran con peso limitado.</p>
 </div>
 
 <div class="card">
-  <span class="tag included">Incluida con peso limitado</span>
-  <h3>Cripeso</h3>
-  <p>Casa digital incluida con peso limitado (regla 68, 10 nov 2026). Encuesta electrónica en línea con muestra no probabilística: su metodología registrada ante el IETAM (2022) describe un cuestionario autoaplicado distribuido mediante un enlace en Facebook, y su nota metodológica de 2026 solo indica "encuestas realizadas de forma electrónica" con estratificación por código postal, sin precisar cómo se contacta a los entrevistados. Reporta un "error de diseño" en lugar de un margen de error de muestreo. En octubre su lámina medía fidelidad partidista ("¿por cuál partido generalmente vota?"), no intención de voto, y entró solo a la tendencia; en noviembre publica también careo por candidato y entra al careo y a la tendencia, con peso reducido: el menor entre su n declarado y la mitad del n promedio del mes anterior.</p>
+  <span class="tag excluded">Excluida</span>
+  <h3>Tendenciamx (Rumbo al 2027)</h3>
+  <p>Aguascalientes, octubre 2026: captación en redes sociales con muestra autoseleccionada (n=491); el propio medio que la publicó advierte que sus resultados no representan estadísticamente a la población del estado. Revisión del 3 de diciembre de 2026: no publica razón social, patrocinador ni responsable, y sus fichas anteriores («Rumbo al 2024») reclutan por anuncios de Facebook. Se mantiene excluida mientras no se pueda verificar quién la hace.</p>
 </div>
+
+<div class="card">
+  <span class="tag excluded">Solo documentada</span>
+  <h3>Metrika Ciudadana</h3>
+  <p>Baja California, Baja California Sur y Aguascalientes (noviembre y diciembre 2026): láminas de intención por partido sin tamaño de muestra, margen de error, método, folio INE ni fechas de levantamiento; la casa se describe como firma de ciencia de datos con levantamientos en redes sociales. Se documenta para consulta y no entra al careo ni a la tendencia. Es distinta de Metrik.</p>
+</div>
+
+<div class="card">
+  <span class="tag excluded">Solo documentada</span>
+  <h3>Vektor</h3>
+  <p>San Luis Potosí (última semana de noviembre 2026): la nota de prensa que la publica no trae tamaño de muestra, margen, método, folio INE ni fechas exactas, y no mide candidatos. Se documenta para consulta.</p>
+</div>
+
+
 
 <div class="card">
   <span class="tag excluded">Sin cobertura</span>
   <h3>Oraculus</h3>
   <p>Sin sección de gubernaturas 2027; su cobertura se detuvo en la elección presidencial de 2024.</p>
+</div>
+
+<h2>Fuentes incluidas con peso limitado</h2>
+
+<div class="card">
+  <span class="tag integrity">Digital, peso limitado</span>
+  <h3>Cripeso</h3>
+  <p>Casa digital incluida con peso limitado (regla 68, 10 nov 2026). Encuesta electrónica en línea con muestra no probabilística: su metodología registrada ante el IETAM (2022) describe un cuestionario autoaplicado distribuido mediante un enlace en Facebook, y su nota metodológica de 2026 solo indica "encuestas realizadas de forma electrónica" con estratificación por código postal, sin precisar cómo se contacta a los entrevistados. Reporta un "error de diseño" en lugar de un margen de error de muestreo. En octubre su lámina medía fidelidad partidista ("¿por cuál partido generalmente vota?"), no intención de voto, y entró solo a la tendencia; en noviembre publica también careo por candidato y entra al careo y a la tendencia, con peso reducido: el menor entre su n declarado y la mitad del n promedio del mes anterior.</p>
+</div>
+
+<div class="card">
+  <span class="tag integrity">Digital, peso limitado</span>
+  <h3>MetaMetrics</h3>
+  <p>Encuestas digitales con la app Odiseo (la misma herramienta que usa GobernArte; no se ha probado que sean la misma empresa, por lo que se tratan como casas distintas), universo de usuarios con cuentas geolocalizadas de 18 a 60 años, sin folio INE visible. Solo publica intención por partido: entra a la tendencia, no al careo.</p>
+</div>
+
+<div class="card">
+  <span class="tag integrity">Digital, peso limitado</span>
+  <h3>Dato Duro</h3>
+  <p>Chihuahua (noviembre 2026): encuesta digital no probabilística por cuotas, ponderada con la Lista Nominal; sin patrocinador, folio INE ni estudio completo localizado; casa sin trayectoria verificable.</p>
+</div>
+
+<div class="card">
+  <span class="tag integrity">Procedencia dudosa, peso a la mitad</span>
+  <h3>Metrik</h3>
+  <p>Casa sin trayectoria verificable: su sitio declara encuestas telefónicas con n=1,200 pero no publica universo, ponderación, margen ni registro, y no muestra razón social, director, clientes ni folio INE. Desde noviembre entra con peso limitado. Es distinta de Metrika Ciudadana.</p>
+</div>
+
+<div class="card">
+  <span class="tag integrity">Procedencia dudosa, peso a la mitad</span>
+  <h3>Encuestas México</h3>
+  <p>Casa sin trayectoria verificable; no siempre declara modalidad (en Sinaloa declaró encuestas digitales). Desde noviembre entra con peso limitado.</p>
+</div>
+
+<div class="card">
+  <span class="tag integrity">Procedencia dudosa, peso a la mitad</span>
+  <h3>Encuest@sMex</h3>
+  <p>Nuevo León: casa nueva sin registro previo ni folio INE visible. Entra con peso limitado.</p>
+</div>
+
+<div class="card">
+  <span class="tag integrity">Procedencia dudosa, peso a la mitad</span>
+  <h3>Alius Polls</h3>
+  <p>Chihuahua y Baja California: casa sin trayectoria verificable; su universo son solo 3 municipios, no el estado, y declara 3,000 entrevistas telefónicas sin decir si fueron con operadores o automatizadas. Entra con peso limitado.</p>
+</div>
+
+<div class="card">
+  <span class="tag integrity">Procedencia dudosa, peso a la mitad</span>
+  <h3>AIMSA</h3>
+  <p>Querétaro y Michoacán: no declara patrocinador ni folio INE, no tiene historial independiente de aciertos y su margen (±3%) no corresponde a su muestra; tiene alianza con Quadratín. Entra con peso limitado.</p>
+</div>
+
+<div class="card">
+  <span class="tag integrity">Digital, peso limitado · sesgo documentado</span>
+  <h3>México Elige</h3>
+  <p>Casa verificable que encuesta a usuarios de Facebook e Instagram (muestra reclutada en Meta, no probabilística): entra al careo con peso limitado y advertencia. Tiene un sesgo documentado a favor del PAN: uno de sus socios fue publicista de la campaña presidencial de Xóchitl Gálvez en 2024; Forbes documentó que el PAN subió de 20% a 29% en sus encuestas en un mes tras esa contratación, y un agregador independiente (Polls.mx, 2024) la ubicó como la casa más favorable al PAN de 25 monitoreadas. En Sinaloa (12-18 oct 2026) se desvió de 12 a 18 puntos de las demás casas; esa encuesta de octubre no se incorporó porque los meses cerrados no se recalculan.</p>
+</div>
+
+<div class="card">
+  <span class="tag integrity">Peso limitado, con advertencia</span>
+  <h3>Táctica Política</h3>
+  <p>Táctica Marketing Comunicación, S.A. de C.V., casa de Quintana Roo que publica encuestas al menos desde 2022 y declara quién las realiza y paga. Levanta por WhatsApp y llamadas con entrevistadores (n≈800, ±5%), sin marco muestral, selección ni ponderación publicados, y su margen no corresponde a su muestra. Su encuesta de gubernatura de octubre de 2026 quedó excluida; desde diciembre se admite con advertencia y peso limitado. Sus encuestas municipales quedan fuera del alcance del mapa.</p>
 </div>
 
 <h2>Fuentes incluidas con conflicto de interés</h2>
@@ -126,7 +206,7 @@
 <div class="card">
   <span class="tag included">Incluida, con advertencia</span>
   <h3>Brújula de Opinión Pública</h3>
-  <p>Casa sin trayectoria verificable (Tlaxcala): sin sitio, folio INE ni margen publicado; encuesta telefónica automatizada que pregunta quién le gustaría que fuera gobernador, es decir deseo y no intención de voto estricta. Se incluye con advertencia.</p>
+  <p>Casa sin trayectoria verificable (Tlaxcala): sin sitio, folio INE ni margen publicado; encuesta telefónica automatizada que pregunta quién le gustaría que fuera gobernador, es decir deseo y no intención de voto estricta. Se incluye con advertencia y, desde noviembre, con peso limitado (procedencia dudosa).</p>
 </div>
 <div class="card">
   <span class="tag included">Incluida, con advertencia</span>
@@ -160,13 +240,13 @@
 <div class="card">
   <span class="tag integrity">Hallazgo de integridad</span>
   <h3>Querétaro — tres careos republicados por un agregador sin atribución clara</h3>
-  <p>Un agregador de infografías (Polls.mx) republicó juntos tres careos distintos (C&E Campaigns & Elections México, Emotegia y Question Mark) sin distinguir la casa de cada uno. Se verificó cada fuente por separado: C&E Campaigns & Elections México es la misma casa que "CE Research" (folio RNP INE 201509111210081, serie "Destino 27"); está incluida: su careo pregunta voto directo por candidato y entra al promedio. Solo su lámina de identificación partidista se trata aparte (entra a la tendencia mensual, no al careo). Los tres careos prueban parejas de candidatos distintas para MC y PRI, así que se muestran por separado sin promediarse entre sí.</p>
+  <p>Un agregador de infografías (Polls.mx) republicó juntos tres careos distintos (C&E Campaigns & Elections México, Emotegia y Question Mark) sin distinguir la casa de cada uno. Se verificó cada fuente por separado: C&E Campaigns & Elections México es la misma casa que "CE Research" (folio RNP INE 201509111210081, serie "Destino 27"); está incluida: su careo pregunta voto directo por candidato y entra al promedio. Solo su lámina de identificación partidista se trata aparte (entra a la tendencia mensual, no al careo). Los tres careos probaban candidatos distintos para MC y PRI; desde el 16 de septiembre de 2026 todo se consolida en un solo careo por estado, con un nombre principal por partido.</p>
 </div>
 
 <div class="card">
   <span class="tag integrity">Nota de seguimiento</span>
-  <h3>Zacatecas — coordinador 4T no coincide con el puntero registrado</h3>
-  <p>EjeCentral (sep 2026) identificó a los coordinadores estatales de la 4T rumbo a 2027 en varios estados; en 9 de 10 casos el nombre coincidió con el precandidato que ya seguíamos como puntero. La excepción es Zacatecas: el coordinador identificado es Verónica Díaz, no Ulises Mejía Haro (nuestro puntero registrado) — señalado para vigilar si refleja un cambio real en la carrera interna. El propio medio aclara que ser coordinador estatal es un cargo organizativo, no una nominación asegurada.</p>
+  <h3>Zacatecas — coordinadora 4T y candidata principal de Morena</h3>
+  <p>EjeCentral (sep 2026) identificó a los coordinadores estatales de la 4T rumbo a 2027 en varios estados; en 9 de 10 casos el nombre coincidió con el precandidato que ya seguíamos como puntero. La excepción es Zacatecas: el coordinador identificado es Verónica Díaz, no Ulises Mejía Haro (nuestro puntero registrado) . Las encuestas siguientes lo confirmaron: desde octubre de 2026 Verónica Díaz es el nombre principal de Morena en el careo de Zacatecas (la que más casas miden). El propio medio aclara que ser coordinador estatal es un cargo organizativo, no una nominación asegurada.</p>
 </div>
 
 <h2>Notas de fuente descartada preventivamente</h2>
@@ -177,7 +257,9 @@
 
 <h2>Otras exclusiones puntuales</h2>
 <ul>
-  <li><b>El Financiero</b> (Nuevo León) — retirada por no reportar tamaño de muestra (n).</li>
+  <li><b>El Financiero</b> (Nuevo León) — esa encuesta se retiró por no reportar tamaño de muestra (n). La casa sí se incluye (Encuesta EF, casa de referencia desde el 6 oct 2026).</li>
+  <li><b>Encuestas de expectativa de triunfo</b> («¿quién cree que ganará?», p. ej. Algoritmo, noviembre 2026) — se documentan en la base de datos pero no se ponderan: no son intención de voto.</li>
+  <li><b>Encuestas municipales</b> (presidencias municipales) — fuera del alcance de este mapa.</li>
   <li><b>Mitofsky</b> (Michoacán, 27-31 ago 2026) — se documenta pero no se pondera: mide percepción de triunfo e interna, no intención de voto directa.</li>
 </ul>
 
