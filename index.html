@@ -116,7 +116,7 @@
   #yucBox{width:100%;max-width:480px;background-color:var(--panel);border:1px solid var(--line);border-radius:16px 16px 0 0;padding:20px 18px 28px;text-align:center;}
   #yucBox h2{margin:0 0 6px;font-size:20px;}
   #yucBox p{margin:0 0 16px;color:var(--ink-dim);font-size:13px;line-height:1.5;}
-  #yucBox a.export-btn{display:block;margin:0 auto;text-align:center;text-decoration:none;}
+  #yucBox a.export-btn{display:block;margin:0 auto 8px;text-align:center;text-decoration:none;}
   #yucBox .yuc-close{margin-top:12px;background:none;border:0;color:var(--ink-dim);font-size:12.5px;cursor:pointer;font-family:inherit;}
   /*FIN-MUNI-CSS*/
 
@@ -318,8 +318,8 @@
 <div id="yucOv" role="dialog" aria-modal="true" aria-labelledby="yucT">
   <div id="yucBox">
     <h2 id="yucT"></h2>
-    <p>No elige gobernador en 2027, pero sí tiene elecciones municipales. Sus alcaldías tienen un mapa aparte.</p>
-    <a class="export-btn" id="yucGo" href="#" target="_blank" rel="noopener"></a>
+    <p id="yucP"></p>
+    <div id="yucBtns"></div>
     <button type="button" class="yuc-close" id="yucClose">Cerrar</button>
   </div>
 </div>
@@ -329,7 +329,7 @@
   <a href="/metodologia.html">📋 Metodología completa</a>
   <a href="/notas.html">🗂️ Notas y exclusiones</a>
   <a href="/datos.html">📊 Datos por estado y mes</a>
-  <a href="https://eleccionesyucatan2027.vercel.app" target="_blank" rel="noopener" data-muni="1">🗺️ Mapas municipales</a>
+  <a href="#" role="button" data-muni="1">🗺️ Mapas municipales</a>
 </div>
 <div class="pill-foot"><span class="pill"><i>#</i>Careo<b>27</b></span></div>
 <div class="share"><span class="share-lbl">Compartir</span><div class="share-row">
@@ -675,7 +675,7 @@ function getSecondClose(s){
   return null;
 }
 
-/*MUNI-DATA*/ const MUNI = {"yuc":{"name":"Yucatán","btn":"Alcaldías de Yucatán 2027 →","url":"https://eleccionesyucatan2027.vercel.app"}};
+/*MUNI-DATA*/ const MUNI = {"yuc":{"name":"Yucatán","btn":"Alcaldías de Yucatán 2027 →","url":"https://eleccionesyucatan2027.vercel.app"},"chis":{"name":"Chiapas","btn":"Municipios de Chiapas 2027 →","url":"https://eleccioneschiapas2027.vercel.app"}};
 try{
 STATES.forEach(s=>{
   const el = document.createElement("div");
@@ -1478,10 +1478,17 @@ function renderTimeline(s){
   }
 }
 /*MUNI-JS*/
+function muniBtn(m){ return '<a class="export-btn" href="'+m.url+'" target="_blank" rel="noopener">'+m.btn+'</a>'; }
 function openMuni(id){ const m = MUNI[id]; if(!m) return; document.getElementById("yucT").textContent = m.name;
-  const a = document.getElementById("yucGo"); a.href = m.url; a.textContent = m.btn; document.getElementById("yucOv").classList.add("show"); }
+  document.getElementById("yucP").textContent = "No elige gobernador en 2027, pero sí tiene elecciones municipales. Sus alcaldías tienen un mapa aparte.";
+  document.getElementById("yucBtns").innerHTML = muniBtn(m); document.getElementById("yucOv").classList.add("show"); }
+function openMuniList(){ document.getElementById("yucT").textContent = "Mapas municipales";
+  document.getElementById("yucP").textContent = "Estados sin gubernatura en 2027 que tienen elecciones municipales y mapa aparte.";
+  document.getElementById("yucBtns").innerHTML = Object.keys(MUNI).map(k=>muniBtn(MUNI[k])).join(""); document.getElementById("yucOv").classList.add("show"); }
 function closeMuni(){ document.getElementById("yucOv").classList.remove("show"); }
 document.getElementById("yucClose").addEventListener("click", closeMuni);
+const footMuni = document.querySelector('.footer-links a[data-muni="1"]');
+if(footMuni && footMuni.getAttribute("href")==="#") footMuni.addEventListener("click",(e)=>{ e.preventDefault(); openMuniList(); });
 document.getElementById("yucOv").addEventListener("click",(e)=>{ if(e.target.id==="yucOv") closeMuni(); });
 document.addEventListener("keydown",(e)=>{ if(e.key==="Escape") closeMuni(); });
 /*FIN-MUNI-JS*/
