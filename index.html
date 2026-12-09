@@ -953,7 +953,7 @@ function drawWatermark(ctx, W, H){
 
 // Tabla de detalle de las encuestas en la imagen descargable (22 oct 2026); subrayado del color del candidato, como en la app
 function drawDetailTable(ctx, x, y, W, s){
-  const d = s.detalle; if(!d || !d.rows || !d.rows.length || !d.cols.length) return y;
+  const d = detActivo(s); if(!d || !d.rows || !d.rows.length || !d.cols.length) return y;
   const k = d.cols.length, HW = k>=5 ? 250 : 300, VW = (W - HW) / k;
   const F = "-apple-system, 'Segoe UI', Roboto, sans-serif";
   const AB = p => (PARTY_ABBR[p]||p.toUpperCase()).replace("MORENA","Morena");
@@ -1033,10 +1033,25 @@ function drawDetailTable(ctx, x, y, W, s){
   y += 44;
   ctx.textAlign = "left"; ctx.fillStyle = "#93a1ad"; ctx.font = "400 18px "+F;
   y = drawWrapped(ctx, "Criterio: mes de levantamiento. Entre paréntesis, número de casas que midieron a cada candidato. El valor subrayado es el más alto de cada encuesta. Si una casa publicó dos escenarios, se promedian.", x, y, W, 25, 4) + 4;
-  y = drawWrapped(ctx, "⚠ Casa con advertencia (sin trayectoria verificable, conflicto de interés, sanción, mal historial electoral, levantamiento digital o en redes sociales, o datos incompletos). Preferencia bruta, con indecisos.", x, y, W, 25, 3);
+  y = drawWrapped(ctx, "⚠ Casa con advertencia (sin trayectoria verificable, conflicto de interés, sanción, mal historial electoral, levantamiento digital o en redes sociales, o datos incompletos). " + (d===s.detalleEf ? "Lectura efectiva: cada encuesta a 100 sin sus indecisos; supone que los indecisos votan como los decididos." : "Preferencia bruta, con indecisos."), x, y, W, 25, 3);
   return y + 16;
 }
 
+// Imágenes: lectura activa (regla 314)
+function efSuf(){ return LECTURA==="efectiva" ? " efectiva" : ""; }
+function efCands(s){
+  if(LECTURA!=="efectiva" || typeof EFECTIVA==="undefined") return null;
+  const ef = EFECTIVA[s.id], sc = s.careo && s.careo.scenarios && s.careo.scenarios[0];
+  if(!ef || !ef.c || !ef.c.length || !sc) return null;
+  const P = {}; ef.c.forEach(([p,v])=>{ P[p] = v; });
+  const out = sc.candidates.filter(c=>P[c.party]!=null).map(c=>({name:c.name, party:c.party, pct:P[c.party]})).sort((a,b)=>b.pct-a.pct);
+  return out.length ? out : null;
+}
+function detActivo(s){
+  const d0 = s.detalle;
+  if(LECTURA==="efectiva" && s.detalleEf && d0 && s.detalleEf.cols.map(c=>c[0]+c[1]).join()===d0.cols.map(c=>c[0]+c[1]).join()) return s.detalleEf;
+  return d0;
+}
 function renderStateCard(s){
   const MAX_H = 4200;
   const canvas = document.createElement("canvas");
@@ -1049,8 +1064,11 @@ function renderStateCard(s){
   if(s.careo && s.careo.scenarios && s.careo.scenarios.length){
     y = drawSectionTitle(ctx, x, W, y, "CAREO VIGENTE POR CANDIDATO (MES EN CURSO)");
     const sc = s.careo.scenarios[0];
-    const maxPct = Math.max(...sc.candidates.map(c=>c.pct), 1);
-    sc.candidates.forEach(c=>{
+    const ecs = efCands(s), cands = ecs || sc.candidates;
+    ctx.fillStyle = "#93a1ad"; ctx.font = "400 20px -apple-system, sans-serif"; ctx.textAlign = "left";
+    y = drawWrapped(ctx, ecs ? "Lectura efectiva: indecisos repartidos proporcionalmente (hipótesis, no pronóstico)." : "Preferencia bruta: los indecisos quedan dentro del 100%.", x, y-6, W, 26, 2) + 14;
+    const maxPct = Math.max(...cands.map(c=>c.pct), 1);
+    cands.forEach(c=>{
       ctx.textAlign = "left"; ctx.fillStyle = getComputedColor(c.party);
       ctx.font = "700 30px -apple-system, sans-serif";
       ctx.fillText(`(${PARTY_ABBR[c.party]||c.party.toUpperCase()}) ${c.name}`, x, y);
@@ -1062,8 +1080,11 @@ function renderStateCard(s){
       y = drawBar(ctx, x, y, W, c.pct, maxPct, getComputedColor(c.party));
       y += 32;
     });
+    const efd = (typeof EFECTIVA!=="undefined") ? EFECTIVA[s.id] : null;
+    if(!ecs && efd && efd.ind!=null){ ctx.textAlign = "left"; ctx.fillStyle = "#93a1ad"; ctx.font = "600 26px -apple-system, sans-serif"; ctx.fillText("Indecisos, nulo y otros (promedio)", x, y); ctx.textAlign = "right"; ctx.font = "700 26px 'SFMono-Regular', Consolas, monospace"; ctx.fillText(efd.ind.toFixed(1)+"%", x+W, y); ctx.textAlign = "left"; y += 40; }
+    if(cands.length>1){ ctx.textAlign = "left"; ctx.fillStyle = "#93a1ad"; ctx.font = "600 24px -apple-system, sans-serif"; ctx.fillText("Brecha 1.º–2.º: "+(cands[0].pct-cands[1].pct).toFixed(1)+" pts", x, y); y += 30; }
     ctx.fillStyle = "#93a1ad"; ctx.font = "400 20px -apple-system, sans-serif";
-    y = drawWrapped(ctx, careoNote(sc), x, y+10, W, 26, 3) + 20;
+    y = drawWrapped(ctx, careoNote(sc) + (ecs ? " Lectura efectiva: cada encuesta se reescala a 100 sin sus indecisos y se promedia igual. Sin banda de incertidumbre." : ""), x, y+10, W, 26, 4) + 20;
     ctx.strokeStyle = "#2a3540"; ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x+W,y); ctx.stroke();
     y += 44;
@@ -1072,7 +1093,7 @@ function renderStateCard(s){
   if(s.timeline && Object.keys(s.timeline).length){
     y = drawSectionTitle(ctx, x, W, y, "TENDENCIA MENSUAL");
     ctx.fillStyle = "#93a1ad"; ctx.font = "400 20px -apple-system, sans-serif"; ctx.textAlign = "left";
-    y = drawWrapped(ctx, trendNote(s), x, y-6, W, 26, 3) + 14;
+    y = drawWrapped(ctx, trendNote(s) + (efCands(s) ? " La tendencia se muestra en preferencia bruta." : ""), x, y-6, W, 26, 4) + 14;
     y = drawTrendChart(ctx, x, y, W, s);
     const mT = muestraTxt(s);
     if(mT){
@@ -1102,7 +1123,7 @@ function renderStateCard(s){
 
 // Segunda imagen descargable (22 oct 2026) con el detalle de las encuestas del mes
 function renderDetailCard(s){
-  const d = s.detalle; if(!d || !d.rows || !d.rows.length) return null;
+  const d = detActivo(s); if(!d || !d.rows || !d.rows.length) return null;
   const MAX_H = 4200;
   const canvas = document.createElement("canvas");
   canvas.width = CARD_W; canvas.height = MAX_H;
@@ -1112,7 +1133,7 @@ function renderDetailCard(s){
   y = drawSectionTitle(ctx, x, W, y, "CAREOS DE " + d.mes.toUpperCase() + " POR ENCUESTA");
   ctx.fillStyle = "#93a1ad"; ctx.font = "400 20px -apple-system, sans-serif"; ctx.textAlign = "left";
   const n = d.rows.length;
-  y = drawWrapped(ctx, n + (n===1?" encuesta":" encuestas") + " del mes, de la más reciente a la más antigua. El promedio ponderado es el careo vigente del mapa.", x, y-6, W, 26, 2) + 16;
+  y = drawWrapped(ctx, n + (n===1?" encuesta":" encuestas") + " del mes, de la más reciente a la más antigua. El promedio ponderado es el careo vigente del mapa." + (d===s.detalleEf ? " Lectura efectiva: cada encuesta a 100 sin sus indecisos (hipótesis, no pronóstico)." : " Preferencia bruta: los indecisos quedan dentro del 100%."), x, y-6, W, 26, 3) + 16;
   const mT2 = muestraTxt(s);
   if(mT2){ ctx.fillStyle = "#eef1f4"; ctx.font = "600 22px -apple-system, sans-serif"; y = drawWrapped(ctx, mT2, x, y, W, 28, 2) + 10; ctx.fillStyle = "#93a1ad"; ctx.font = "400 20px -apple-system, sans-serif"; }
   y = drawDetailTable(ctx, x, y, W, s);
@@ -1175,9 +1196,9 @@ async function exportAllImages(){
       const s = activeStates[i];
       statusEl.textContent = `Generando ${i+1}/${activeStates.length}: ${s.name}…`;
       const cardCanvas = renderStateCard(s);
-      zip.file(filePrefix()+" "+fileLabel(s.name)+".png", await canvasToPngBlob(cardCanvas));
+      zip.file(filePrefix()+" "+fileLabel(s.name)+efSuf()+".png", await canvasToPngBlob(cardCanvas));
       const detCanvas = renderDetailCard(s);   // segunda imagen por estado (22 oct 2026)
-      if(detCanvas) zip.file(filePrefix()+" "+fileLabel(s.name)+" detalle.png", await canvasToPngBlob(detCanvas));
+      if(detCanvas) zip.file(filePrefix()+" "+fileLabel(s.name)+" detalle"+efSuf()+".png", await canvasToPngBlob(detCanvas));
       await new Promise(r=>setTimeout(r,10));
     }
     statusEl.textContent = "Comprimiendo…";
@@ -1206,7 +1227,7 @@ async function downloadStateImage(s, btn, statusEl, render, suffix){
     if(!canvas.toBlob){ throw new Error("Este navegador no soporta canvas.toBlob()."); }
     const blob = await canvasToPngBlob(canvas);
     if(!blob){ throw new Error("canvas.toBlob() devolvió vacío (blob nulo)."); }
-    downloadBlob(blob, filePrefix()+" "+fileLabel(s.name)+(suffix||"")+".png");
+    downloadBlob(blob, filePrefix()+" "+fileLabel(s.name)+(suffix||"")+efSuf()+".png");
     if(statusEl) statusEl.textContent = "Listo ✓";
   } catch(err){
     console.error(err);
@@ -1226,14 +1247,14 @@ function renderExportButton(s){
   status.className = "export-status";
   const btn = document.createElement("button");
   btn.className = "export-btn small";
-  btn.textContent = "📥 Descargar imagen: careo y tendencia";
+  btn.textContent = "📥 Descargar imagen: careo y tendencia" + (LECTURA==="efectiva" ? " (lectura efectiva)" : " (bruta)");
   btn.onclick = ()=> downloadStateImage(s, btn, status, renderStateCard, "");
   box.appendChild(btn);
   if(s.detalle && s.detalle.rows && s.detalle.rows.length){
     const btn2 = document.createElement("button");
     btn2.className = "export-btn small";
     btn2.style.marginTop = "10px";
-    btn2.textContent = "📥 Descargar imagen: detalle de las encuestas";
+    btn2.textContent = "📥 Descargar imagen: detalle de las encuestas" + (LECTURA==="efectiva" ? " (lectura efectiva)" : " (bruta)");
     btn2.onclick = ()=> downloadStateImage(s, btn2, status, renderDetailCard, " detalle");
     box.appendChild(btn2);
   }
@@ -1403,7 +1424,7 @@ function renderCareo(s){
   const tg = document.createElement("div");
   tg.className = "lect"; tg.setAttribute("role","group"); tg.setAttribute("aria-label","Lectura del careo");
   tg.innerHTML = '<button type="button" data-l="bruta" aria-pressed="'+(LECTURA==="bruta")+'">Bruta</button><button type="button" data-l="efectiva" aria-pressed="'+(LECTURA==="efectiva")+'">Efectiva</button>';
-  tg.querySelectorAll("button").forEach(b=>{ b.onclick = ()=>{ LECTURA = b.dataset.l; try{ localStorage.setItem("careo_lectura", LECTURA); }catch(e){} renderCareo(s); if(typeof renderDetalle==="function") renderDetalle(s); }; });
+  tg.querySelectorAll("button").forEach(b=>{ b.onclick = ()=>{ LECTURA = b.dataset.l; try{ localStorage.setItem("careo_lectura", LECTURA); }catch(e){} renderCareo(s); if(typeof renderDetalle==="function") renderDetalle(s); if(typeof renderExportButton==="function") renderExportButton(s); }; });
   wrap.appendChild(tg);
   const lab = document.createElement("div");
   lab.className = "lect-lab";
