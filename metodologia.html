@@ -47,7 +47,7 @@
 <div class="wrap">
 <header>
   <a class="back" href="/">← Volver al mapa</a>
-  <p class="eyebrow">Documento de referencia · corte 3 dic 2026</p>
+  <p class="eyebrow">Documento de referencia · corte 14 dic 2026</p>
   <h1>Metodología del mapa de gubernaturas 2027</h1>
   <p class="sub">Reglas de inclusión, ventana temporal, ponderación y el cambio metodológico hacia careos por candidato.</p>
 </header>
@@ -81,6 +81,8 @@
 <p><b>3.1 Ventana del dato de careo</b>: el careo vigente usa solo encuestas con levantamiento en el mes en curso del estado (desde el 13 oct 2026). Cada estado cambia de mes por su cuenta: desde diciembre de 2026, un estado abre el mes nuevo cuando reúne <b>dos encuestas de careo</b> de ese mes; mientras tanto conserva el careo del mes anterior y las encuestas nuevas se pueden consultar en la base de datos como «en espera». Los meses cerrados no se recalculan con encuestas que lleguen tarde.</p>
 <p><b>3.2 Línea de tendencia mensual</b> (desde 20 sep 2026): cada punto es el promedio ponderado por n (sección 4) de las encuestas de ese mes, sean de careo o de partido. Si una misma encuesta trae lámina por partido y careo, se promedian entre sí y la encuesta cuenta una sola vez, con su n.</p>
 <p><b>3.3 Preferencia bruta:</b> todas las cifras se toman como se publican, con indecisos (preferencia bruta). Si una lámina no suma 100, el resto se registra como indecisos. Por eso el careo y la tendencia no suman 100.</p>
+<p><b>3.4 Lectura efectiva</b> (desde el 8 dic 2026): además de la bruta, el mapa tiene un interruptor «Bruta | Efectiva» (por defecto, bruta). La efectiva reescala cada escenario de cada encuesta a 100 entre los candidatos que publica y aplica el mismo promedio ponderado; lo que no suman candidatos e indecisos se trata como «otros» candidatos no publicados. Es una lectura hipotética, no una encuesta ni un resultado oficial, y no sustituye al promedio bruto, que sigue siendo la cifra de referencia.</p>
+<p><b>3.5 Recuadros mensuales</b> (datos.html, desde el 8 dic 2026): arriba de la lista de encuestas de cada estado aparece el careo de cada mes, con el mismo promedio ponderado por n y una medición por casa. Un mes cerrado solo se recalcula si cambia alguna de sus encuestas.</p>
 
 <h2>4. Ponderación</h2>
 <p>La ponderación base es por tamaño de muestra (n). Hay dos casos con <b>peso limitado</b>, ambos con el mismo tope: el menor entre su n declarado y <b>la mitad del n promedio del estado en el mes anterior</b>. Ese n promedio se fija al cerrar cada mes y ya no cambia aunque lleguen encuestas tardías.</p>
