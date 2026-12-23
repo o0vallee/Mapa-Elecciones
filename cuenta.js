@@ -8,9 +8,13 @@ const CONFIG = {
   supabaseUrl: "https://xcxkwienhojearlntflh.supabase.co",
   publishableKey: "", // vacío = sin botón Entrar (solo anuncio)
 
-  // Anuncio. activo:false lo quita sin tocar el index.
+  // Anuncio: ventana que sale al abrir el mapa y se quita con Aceptar. activo:false lo quita sin tocar el index.
+  // Tras Aceptar no vuelve a salir en ese navegador por repetirHoras. Cambiar "version" lo hace salir de nuevo a todos.
   anuncio: {
     activo: true,
+    version: "ultimos-dias-1",
+    repetirHoras: 24,
+    boton: "Aceptar",
     titulo: "Últimos días gratis",
     texto: "El historial completo de encuestas de las 17 gubernaturas sigue abierto. Aprovéchalo antes de que los meses cerrados pasen a suscripción.",
     enlace: { texto: "Ver datos por estado y mes", href: "/datos.html" },
@@ -31,10 +35,15 @@ const CONFIG = {
 
 const CSS = `
 .c27{margin:14px 18px 4px;display:flex;flex-direction:column;gap:8px;align-items:center;}
-.c27-banner{width:100%;max-width:760px;padding:10px 14px;border:1px solid var(--line,#2a3540);border-left:3px solid var(--blue,#4b8dff);
-  border-radius:10px;background:rgba(22,29,37,.82);color:var(--ink,#eef1f4);font-size:13px;line-height:1.5;text-align:center;}
-.c27-banner b{color:var(--blue-chip,#cfe2ff);}
-.c27-banner a{color:var(--blue-soft,#8fc2ff);text-decoration:underline;text-underline-offset:2px;white-space:nowrap;}
+.c27-ov{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;
+  background:rgba(8,12,16,.72);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);}
+.c27-box{width:100%;max-width:420px;padding:22px 20px 18px;border:1px solid var(--line,#2a3540);border-top:3px solid var(--blue,#4b8dff);
+  border-radius:14px;background:var(--panel,#161d25);color:var(--ink,#eef1f4);text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.5);}
+.c27-box h2{margin:0 0 10px;font-size:19px;color:var(--blue-chip,#cfe2ff);}
+.c27-box p{margin:0 0 14px;font-size:14px;line-height:1.55;}
+.c27-box a{color:var(--blue-soft,#8fc2ff);text-decoration:underline;text-underline-offset:2px;}
+.c27-box .c27-btn{min-width:140px;font-size:14px;padding:9px 18px;min-height:40px;}
+body.c27-lock{overflow:hidden;}
 .c27-acct{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;font-size:12.5px;color:var(--ink-dim,#93a1ad);}
 .c27-btn{font:inherit;font-size:12.5px;color:var(--ink,#eef1f4);background:transparent;border:1px solid var(--line,#2a3540);border-radius:999px;
   padding:6px 14px;min-height:32px;cursor:pointer;}
@@ -65,13 +74,45 @@ function el(tag, attrs = {}, ...kids) {
   return n;
 }
 
-function pintarAnuncio(root) {
+const claveAnuncio = () => "careo27-anuncio-" + (CONFIG.anuncio.version || "1");
+
+function anuncioYaAceptado() {
+  try {
+    const t = +localStorage.getItem(claveAnuncio());
+    return t > 0 && Date.now() - t < (CONFIG.anuncio.repetirHoras || 24) * 3600e3;
+  } catch (e) { return false; } // sin almacenamiento: se muestra
+}
+
+function pintarAnuncio() {
   const a = CONFIG.anuncio;
-  if (!a || !a.activo) return;
-  const p = el("p", { class: "c27-banner", role: "note" },
-    el("b", {}, a.titulo + ". "), a.texto + " ");
+  if (!a || !a.activo || anuncioYaAceptado()) return;
+  const previo = document.activeElement;
+  const btn = el("button", { type: "button", class: "c27-btn prim" }, a.boton || "Aceptar");
+  const p = el("p", { id: "c27AnuncioTxt" }, a.texto + " ");
   if (a.enlace && a.enlace.href) p.append(el("a", { href: a.enlace.href }, a.enlace.texto));
-  root.append(p);
+  const box = el("div", { class: "c27-box", role: "dialog", "aria-modal": "true", "aria-labelledby": "c27AnuncioT", "aria-describedby": "c27AnuncioTxt" },
+    el("h2", { id: "c27AnuncioT" }, a.titulo), p, btn);
+  const ov = el("div", { class: "c27-ov", id: "c27Anuncio" }, box);
+  const cerrar = () => {
+    try { localStorage.setItem(claveAnuncio(), String(Date.now())); } catch (e) { /* nada */ }
+    document.removeEventListener("keydown", tecla, true);
+    ov.remove(); document.body.classList.remove("c27-lock");
+    try { if (previo && previo.focus) previo.focus(); } catch (e) { /* nada */ }
+  };
+  // Esc también acepta; Tab se queda dentro de la ventana
+  const tecla = (ev) => {
+    if (ev.key === "Escape") { ev.preventDefault(); ev.stopPropagation(); cerrar(); }
+    else if (ev.key === "Tab") {
+      const f = [...box.querySelectorAll("a,button")];
+      const i = f.indexOf(document.activeElement);
+      if (ev.shiftKey && i <= 0) { ev.preventDefault(); f[f.length - 1].focus(); }
+      else if (!ev.shiftKey && i === f.length - 1) { ev.preventDefault(); f[0].focus(); }
+    }
+  };
+  btn.addEventListener("click", cerrar);
+  document.addEventListener("keydown", tecla, true);
+  document.body.append(ov); document.body.classList.add("c27-lock");
+  setTimeout(() => btn.focus(), 0);
 }
 
 // ---------- Supabase ----------
@@ -228,9 +269,9 @@ function iniciar() {
   if (!root || root.dataset.listo) return;
   root.dataset.listo = "1";
   const st = document.createElement("style"); st.textContent = CSS; document.head.append(st);
-  root.classList.add("c27");
-  pintarAnuncio(root);
+  pintarAnuncio();
   if (!loginOn()) return;
+  root.classList.add("c27");
   const box = el("div", { class: "c27-acct" });
   root.append(box);
   if (haySesionOEnlace()) revisarSesion(box); else pintarCuenta(box, { tipo: "fuera" });
