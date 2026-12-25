@@ -12,11 +12,11 @@ const CONFIG = {
   // Tras Aceptar no vuelve a salir en ese navegador por repetirHoras. Cambiar "version" lo hace salir de nuevo a todos.
   anuncio: {
     activo: true,
-    version: "ultimos-dias-1",
+    version: "gracias-1",
     repetirHoras: 24,
     boton: "Aceptar",
-    titulo: "Últimos días gratis",
-    texto: "El historial completo de encuestas de las 17 gubernaturas sigue abierto. Aprovéchalo antes de que los meses cerrados pasen a suscripción.",
+    titulo: "Gracias por visitar Careo27",
+    texto: "Este esfuerzo nació como un hobby y ha crecido mucho. Próximamente podrás suscribirte a la versión con el detalle de todas las encuestas, análisis y mucho más.",
     enlace: { texto: "Ver datos por estado y mes", href: "/datos.html" },
   },
 
